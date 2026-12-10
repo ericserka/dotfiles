@@ -13,6 +13,7 @@
   ],
   "modules-right": [
     "custom/recording",
+    "custom/keep-awake",
     "cpu",
     "memory",
     "temperature",
@@ -103,5 +104,12 @@
     "interval": 2,
     "signal": 8,
     "on-click": "~/.config/sway/scripts/record-region.fish"
+  },
+  "custom/keep-awake": {
+    "exec": "~/.config/sway/scripts/keep-awake.fish status",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 9,
+    "on-click": "~/.config/sway/scripts/keep-awake.fish toggle"
   }
 }

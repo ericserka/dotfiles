@@ -254,7 +254,13 @@ bindsym $mod+Shift+p exec pkill swaynag || swaynag -t warning -m 'Power Menu' \
     -B 'Suspend' 'pkill swaynag; systemctl suspend' \
     -B 'Logout' '~/.config/sway/scripts/vault-lock.fish; swaymsg exit'
 
+bindsym $mod+F3 exec systemctl suspend
 bindsym $mod+F4 exec systemctl poweroff
+
+# toggle keep-awake (server mode): no suspend, lid close only locks + blanks
+bindsym $mod+F9 exec ~/.config/sway/scripts/keep-awake.fish toggle
+bindswitch --locked lid:on exec ~/.config/sway/scripts/keep-awake.fish lid-closed
+bindswitch --locked lid:off exec ~/.config/sway/scripts/keep-awake.fish lid-opened
 
 # ========== AUTO-LOCK ON IDLE ==========
 
