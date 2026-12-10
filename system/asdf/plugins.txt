@@ -2,6 +2,7 @@ awscli https://github.com/MetricMike/asdf-awscli.git
 delta https://github.com/andweeb/asdf-delta.git
 elixir https://github.com/asdf-vm/asdf-elixir.git
 erlang https://github.com/asdf-vm/asdf-erlang.git
+glab https://github.com/particledecay/asdf-glab.git
 lazygit https://github.com/nklmilojevic/asdf-lazygit.git
 neovim https://github.com/richin13/asdf-neovim.git
 nodejs https://github.com/asdf-vm/asdf-nodejs.git

@@ -50,6 +50,7 @@ swaybg
 swayidle
 swayimg
 swaylock
+tailscale
 tree-sitter-cli
 ttf-dejavu
 ttf-firacode-nerd
