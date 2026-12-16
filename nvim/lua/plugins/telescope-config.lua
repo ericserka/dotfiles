@@ -1,6 +1,8 @@
 -- ripgrep is prerequisite (sudo apt install ripgrep)
 require('telescope').setup({
   defaults = {
+    -- Keep the filename visible even when the directory part is too long
+    path_display = { "filename_first" },
     vimgrep_arguments = {
       'rg',
       '--color=never',
