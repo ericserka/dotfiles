@@ -15,7 +15,7 @@ require("mason-lspconfig").setup({
     "dockerls",
     "docker_compose_language_service",
     "earthlyls",
-    "taplo",
+    "tombi", -- TOML (replaced taplo, deprecated by nvim-lspconfig)
     "marksman",
     "ts_ls",
     "tinymist",

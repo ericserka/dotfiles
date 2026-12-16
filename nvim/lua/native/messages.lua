@@ -66,23 +66,31 @@ vim.notify = function(msg, level, opts)
   vim.api.nvim_echo(chunks, true, { err = level == levels.ERROR })
 end
 
+-- Since Neovim 0.13 the toast timeout, the cmdline expansion height and the
+-- pager key live in 'messagesopt' instead of ui2.enable(). "maxheight" is a
+-- percentage of 'lines'; "pager" is the key that opens the pager right after
+-- an interactive :command showed a collapsed message.
+vim.opt.messagesopt:append({ "maxheight:50", "pager:<CR>", "timeout:4000" })
+
 ui2.enable({
   msg = {
-    -- Default destination: the ephemeral "msg" window (bottom-right, hidden
-    -- after `timeout`), the native analogue of the nvim-notify toasts noice
-    -- used. It must be the default, not just listed per kind: with "cmd" as
-    -- the default an empty `echo` clears every window, and fugitive emits
-    -- empty echoes while streaming `:Git push`/`:Git pull` output.
-    target = "msg",
-    -- Exceptions that stay in the cmdline window (a trigger wins over a kind).
+    -- Routing: "default" is the ephemeral "msg" window (bottom-right, hidden
+    -- after the 'messagesopt' timeout), the native analogue of the
+    -- nvim-notify toasts noice used. It must be the default, not just listed
+    -- per kind: with "cmd" as the default an empty `echo` clears every
+    -- window, and fugitive emits empty echoes while streaming
+    -- `:Git push`/`:Git pull` output.
+    -- Other keys are exceptions that stay in the cmdline window; a trigger
+    -- wins over an ID, which wins over a kind. ID keys are Lua patterns
+    -- matched against the start of the message ID.
     targets = {
-      typed_cmd = "cmd",  -- output of an interactively typed :command, kept until the next key
-      completion = "cmd", -- "match 1 of N" while the completion menu is open
+      default = "msg",
+      typed_cmd = "cmd",              -- output of an interactively typed :command, kept until the next key
+      ["nvim%.completion"] = "cmd",   -- "match 1 of N" while the completion menu is open (a progress message since 0.13)
     },
-    cmd = { height = 0.5 },                 -- max cmdline height while temporarily expanded
-    msg = { height = 0.5, timeout = 4000 }, -- toast window: max height, visibility in ms
+    msg = { height = 0.5 },    -- toast window: max height
     dialog = { height = 0.5 },
-    pager = { height = 1 },                 -- :messages / g< pager (1 = full height)
+    pager = { height = 1 },    -- :messages / g< pager (1 = full height)
   },
 })
 
